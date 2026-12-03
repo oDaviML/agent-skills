@@ -83,7 +83,7 @@ Mantenha `<dir>/koda.md`: uma tabela `ID local → tipo → UUID/identificador K
 
 ### C1. Ordem de criação
 
-1. **Projeto** (`save_project`): `name` = nome do produto; `prefix` = prefixo de 2 a 5 letras maiúsculas; `description` = visão, problema, personas, escopo do MVP, fora do escopo e links para os documentos. O retorno traz `{ project: { id, slug, ... } }`; registre em `koda.md`. Se o projeto já existir, atualize pelo slug em vez de criar outro.
+1. **Projeto** (`save_project`): `name` = nome do produto; `prefix` = prefixo de 2 a 5 letras maiúsculas; `description` = resumo curto com visão e problema, no máximo 1500 caracteres (a tool aceita no máximo 2000; acima disso a criação falha com `invalid_request`). O detalhamento completo (personas, escopo do MVP, fora do escopo e links para os documentos) vai nos docs criados no passo seguinte, não em `description`. O retorno traz `{ project: { id, slug, ... } }`; registre em `koda.md`. Se o projeto já existir, atualize pelo slug em vez de criar outro.
 2. **Documentos** (`save_project_doc` com `project` = slug): um por grupo, copiado da especificação, para que o time leia no Koda sem abrir arquivos locais:
    - "Visão, personas e escopo" (seções 1–4 e 6)
    - "Casos de uso e regras de negócio" (5 e 7)
@@ -91,7 +91,7 @@ Mantenha `<dir>/koda.md`: uma tabela `ID local → tipo → UUID/identificador K
    - "Dados, arquitetura e stack" (10 e 11, mais um resumo dos ADRs)
    - "Design e telas" (12–14), se houver interface
    - "Operação, riscos e plano de entrega" (15–17)
-3. **Milestones** (`save_milestone` com `project`): um por fase da seção 17, com o critério de aceite da fase em `description` e `targetDate` (ISO 8601) se houver. Registre o `milestone.id` (UUID), que será usado em `save_issue.milestoneId`.
+3. **Milestones** (`save_milestone` com `project`): um por fase da seção 17, com o critério de aceite da fase em `description` e `targetDate` (timestamp ISO 8601 completo em UTC, ex.: `2026-12-01T00:00:00Z`) se houver. Registre o `milestone.id` (UUID), que será usado em `save_issue.milestoneId`.
 4. **Épicos** (`save_issue`): `project` = slug/IP do projeto, `title`, `description` (template de épico), `isEpic: true`, `status: "backlog"`, `priority`, `milestoneId`. O retorno traz `{ issue: { id, identifier } }`; registre ambos. O `id` (UUID) é obrigatório em `parentId`.
 5. **Cards** (`save_issue`), em ordem topológica de dependências, para que todo bloqueador já exista: `project`, `title`, `description` (template de tarefa), `parentId` = UUID do épico, `milestoneId`, `status` (padrão `backlog`), `priority`, `estimate` (número, só se o usuário usa estimativas), `gitRefs` se o card já tiver branch/PR. Registre o `identifier` (`PREFIXO-N`) de cada card em `koda.md`.
 6. **Dependências** (`save_issue_dependency`), numa segunda passada, com `action: "add"`: para um card bloqueado por outro, use `issue` = identificador do card bloqueado, `targetIdentifier` = identificador do bloqueador e `type: "blocked_by"`. Para remover, repita com `action: "remove"`. O Koda impede ciclos; se houver ciclo, crie sem a relação e aplique as arestas possíveis depois, listando o conflito no relatório.
