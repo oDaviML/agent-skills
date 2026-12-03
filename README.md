@@ -1,4 +1,4 @@
-# 🧠 Agent Skills — LaTeX Study Summaries & Product Grill (Linear)
+# 🧠 Agent Skills — Koda MCP, LaTeX Study Summaries & Product Grill
 
 Repositório público de **Agent Skills** compatível com o ecossistema [skills.sh](https://skills.sh) (`npx skills`) e com as principais CLIs e IDEs de agentes de IA (**Google Antigravity**, **Kiro CLI**, **Claude Code**, **OpenAI Codex**, **Gemini CLI**, **Cursor**, **GitHub Copilot**, **Windsurf**, **OpenCode**, entre outros).
 
@@ -8,8 +8,9 @@ Repositório público de **Agent Skills** compatível com o ecossistema [skills.
 
 | Skill | Descrição | Principais Gatilhos |
 | :--- | :--- | :--- |
+| **[`koda`](./skills/koda/)** | Ensina o agente a operar o **Koda** via MCP Streamable HTTP (`get_next_ready_issue`, `get_issue_context`, `claim_issue` cooperativo, heartbeat `update_agent_progress`, artefatos Spec/Plan versionados `save_issue_artifact`, `release_issue` e regras `RN-01..RN-10`), incluindo snippets de instalação rápida. | `"koda"`, `"mcp koda"`, `"proxima issue pronta"`, `"get_next_ready_issue"` |
 | **[`resumo-estudos`](./skills/resumo-estudos/)** | Gera e atualiza materiais de estudo em **LaTeX (pt-BR)** seguindo um padrão editorial e visual rigoroso: resumos completos para prova, listas de exercícios de treino com etiqueta de dificuldade (`\facil`, `\medio`, `\dificil`) e gabarito por seção, e resoluções detalhadas passo a passo com diagramas TikZ e conferência de cálculos via script Python. | `"resumo de estudos"`, `"resumo em latex"`, `"lista de treino"`, `"resolver questão passo a passo"` |
-| **[`grilling-produto`](./skills/grilling-produto/)** | Conduz uma entrevista estruturada em árvore (rodadas de até 4 perguntas de múltipla escolha com recomendações e sugestões proativas de funcionalidades 💡) até definir o produto nos mínimos detalhes (visão, personas, casos de uso, RF/RNF, modelo de dados, stack, telas). Ao final, gera a especificação local + ADRs e publica **projeto, documentos, milestones, épicos e cards com dependências no Linear** via MCP. | `"grill produto"`, `"definir produto"`, `"montar prd"`, `"me sabatine sobre o produto"`, `"backlog no linear"` |
+| **[`grilling-produto`](./skills/grilling-produto/)** | Conduz uma entrevista estruturada em árvore (rodadas de até 4 perguntas de múltipla escolha com recomendações e sugestões proativas de funcionalidades 💡) até definir o produto nos mínimos detalhes (visão, personas, casos de uso, RF/RNF, modelo de dados, stack, telas). Ao final, gera a especificação local + ADRs e publica **projeto, documentos, milestones, épicos e cards com dependências no Koda ou Linear** via MCP. | `"grill produto"`, `"definir produto"`, `"montar prd"`, `"backlog no koda"`, `"backlog no linear"` |
 | **[`grill-produto`](./skills/grill-produto/)** | Atalho/alias direto de invocação manual (`/grill-produto`) que carrega e executa a skill `grilling-produto`. | `/grill-produto` |
 
 ---
@@ -33,10 +34,13 @@ npx skills add oDaviML/agent-skills -g --all
 ### 3. Instalar apenas uma skill específica
 
 ```bash
+# Apenas a skill operacional do Koda (workflow MCP + referência das 18 tools)
+npx skills add oDaviML/agent-skills --skill koda -g --all -y
+
 # Apenas o gerador de resumos/listas em LaTeX
 npx skills add oDaviML/agent-skills --skill resumo-estudos -g
 
-# Apenas o entrevistador de produto + Linear
+# Apenas o entrevistador de produto + Koda/Linear
 npx skills add oDaviML/agent-skills --skill grilling-produto --skill grill-produto -g
 ```
 
@@ -125,11 +129,12 @@ git clone https://github.com/oDaviML/agent-skills.git /tmp/agent-skills && \
 - **Poppler Utils (`pdftoppm`):** para renderizar páginas do PDF gerado ou extrair figuras de slides para inspeção visual.
 - **Python 3:** usado pelo agente para rodar scripts de verificação matemática/algorítmica antes de preencher tabelas e gabaritos no `.tex`.
 
-### Para `grilling-produto` / `grill-produto` (Produto & Linear)
-- **Servidor MCP do Linear (opcional para a etapa C):** para publicar automaticamente o projeto, documentos, milestones, épicos e sub-issues no Linear após a aprovação da especificação.
-  - No **Google Antigravity**, você pode instalar o plugin oficial do Linear pela aba **Plugins** (`antigravity-plugins-partners/plugin/linear`).
-  - No **Claude Code / Cursor / Kiro / Codex**, configure o MCP oficial do Linear (`https://mcp.linear.app/mcp` via `mcp-remote` ou HTTP).
-  - Caso o MCP do Linear não esteja conectado, a skill ainda realiza toda a entrevista, gera a especificação completa (`especificacao.md`), os ADRs (`adr/`) e o backlog estruturado local (`backlog.md`).
+### Para `koda` e `grilling-produto` (Koda / Linear)
+- **Servidor MCP do Koda:** endpoint Streamable HTTP (`https://koda.davimartinslage.com.br/mcp`) autenticado via Bearer token criado em **Configurações → API Tokens & MCP**.
+- **Servidor MCP do Linear (opcional para entrega no Linear):**
+  - No **Google Antigravity**, instale o plugin oficial do Linear pela aba **Plugins** (`antigravity-plugins-partners/plugin/linear`).
+  - No **Claude Code / Cursor / Kiro / Codex**, configure o MCP oficial do Linear (`https://mcp.linear.app/mcp`).
+  - Caso nenhum MCP esteja conectado, a skill `grilling-produto` ainda realiza toda a entrevista, gera a especificação completa (`especificacao.md`), os ADRs (`adr/`) e o backlog local (`backlog.md`).
 
 ---
 
@@ -143,6 +148,11 @@ agent-skills/
 ├── .claude-plugin/
 │   └── marketplace.json               # Manifesto de Plugin para Claude Code & skills.sh
 └── skills/
+    ├── koda/                          # Skill operacional do Koda via MCP (18 tools)
+    │   ├── SKILL.md                   # Fluxo completo (RN-01..RN-10) e instalação MCP/CLI
+    │   ├── referencia-tools.md        # Catálogo completo das 18 tools MCP e parâmetros
+    │   └── agents/
+    │       └── openai.yaml
     ├── resumo-estudos/                # Skill de materiais de estudo em LaTeX
     │   ├── SKILL.md                   # Fluxo principal da skill
     │   ├── guia-de-estilo.md          # Especificação editorial e visual completa

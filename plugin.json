@@ -1,8 +1,8 @@
 {
   "name": "agent-skills",
-  "displayName": "Agent Skills — LaTeX & Product Grill",
-  "version": "1.0.0",
-  "description": "Skills para geração de resumos, listas de treino e resoluções passo a passo em LaTeX (resumo-estudos) e entrevista implacável de definição de produto com documentação completa e publicação no Linear (grilling-produto).",
+  "displayName": "Agent Skills — Koda, LaTeX & Product Grill",
+  "version": "1.1.0",
+  "description": "Skills para operar o Koda via MCP (koda), geração de resumos e listas em LaTeX (resumo-estudos) e entrevista implacável de definição de produto com publicação no Koda ou Linear (grilling-produto).",
   "author": {
     "name": "Davi Martins",
     "url": "https://github.com/oDaviML"
@@ -15,6 +15,7 @@
   "suggestedPrompts": [
     "Gere um resumo de estudos em LaTeX a partir destes slides e lista de exercícios",
     "Crie uma lista de questões de treino em LaTeX com níveis fácil, médio e difícil e gabarito",
-    "Me sabatine sobre minha ideia de produto (grill produto) e depois publique o projeto e os cards no Linear"
+    "Me sabatine sobre minha ideia de produto (grill produto) e depois publique o projeto e os cards no Koda",
+    "Consulte a próxima tarefa pronta no Koda, assuma a issue e publique o plano para aprovação"
   ]
 }
