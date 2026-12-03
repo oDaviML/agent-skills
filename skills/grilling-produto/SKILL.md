@@ -1,7 +1,7 @@
 ---
 name: grilling-produto
-description: Entreviste o usuário implacavelmente sobre uma ideia de produto/aplicação até que tudo esteja definido nos mínimos detalhes — problema, usuários, casos de uso, requisitos funcionais e não funcionais, stack, telas e o conteúdo de cada uma — e entregue a documentação completa, o projeto no Linear e os cards de tarefa bem descritos (via MCP do Linear). Use quando o usuário trouxer uma ideia de app/produto para definir, quiser montar um PRD/especificação ou um backlog no Linear, ou usar gatilhos como "grill", "me sabatine", "define meu produto".
-triggers: grill produto, grill meu produto, definir produto, definição de produto, especificar produto, montar prd, especificação de produto, tenho uma ideia de app, me sabatine sobre o produto, backlog no linear do produto
+description: Entreviste o usuário implacavelmente sobre uma ideia de produto/aplicação até que tudo esteja definido nos mínimos detalhes — problema, usuários, casos de uso, requisitos funcionais e não funcionais, stack, telas e o conteúdo de cada uma — e entregue a documentação completa, o projeto e os cards de tarefa bem descritos no destino escolhido (Linear ou Koda via MCP). Use quando o usuário trouxer uma ideia de app/produto para definir, quiser montar um PRD/especificação ou um backlog (no Linear ou no Koda), ou usar gatilhos como "grill", "me sabatine", "define meu produto".
+triggers: grill produto, grill meu produto, definir produto, definição de produto, especificar produto, montar prd, especificação de produto, tenho uma ideia de app, me sabatine sobre o produto, backlog no linear do produto, backlog no koda, publicar produto no koda
 ---
 
 Entreviste o usuário implacavelmente até chegarem a um entendimento compartilhado e completo do produto. Mapeie isso como uma **árvore de definição**: cada decisão se ramifica nas decisões que dependem dela. A ideia base que o usuário traz é a raiz. Os galhos obrigatórios e a ordem natural de dependência estão em [arvore-de-produto.md](./arvore-de-produto.md) (neste diretório) — **leia-o inteiro antes da primeira rodada**.
@@ -92,12 +92,17 @@ A sessão termina quando a fronteira está vazia: todo galho de `arvore-de-produ
 - <item>
 ```
 
-Inclua **toda** decisão registrada em `decisoes.md`, com os IDs (UC-, RF-, RNF-, RN-, T-) que irão para a especificação, e nada que não tenha sido decidido pelo usuário. Se o resumo for longo, não o encurte: ele é a última chance de o usuário corrigir algo antes de virar documentação. Ao fim do resumo, peça a aprovação com `ask_question`: `header` `Aprovação`, `question` "Está tudo correto? Posso gerar a documentação e publicar no Linear?", opções `Sim, pode documentar` · `Quero corrigir algumas decisões` · `Ainda não, vamos pausar aqui`, lembrando na `question` que o campo de texto aceita a correção direto. Aceite correções, atualizando `decisoes.md` e reapresentando só as seções alteradas, com um novo cartão de aprovação.
+Inclua **toda** decisão registrada em `decisoes.md`, com os IDs (UC-, RF-, RNF-, RN-, T-) que irão para a especificação, e nada que não tenha sido decidido pelo usuário. Se o resumo for longo, não o encurte: ele é a última chance de o usuário corrigir algo antes de virar documentação. Ao fim do resumo, peça a aprovação com `ask_question`: `header` `Aprovação`, `question` "Está tudo correto? Posso gerar a documentação e publicar no destino escolhido (Linear ou Koda)?", opções `Sim, pode documentar` · `Quero corrigir algumas decisões` · `Ainda não, vamos pausar aqui`, lembrando na `question` que o campo de texto aceita a correção direto. Aceite correções, atualizando `decisoes.md` e reapresentando só as seções alteradas, com um novo cartão de aprovação.
 
-**Não gere documentação nem toque no Linear antes de um "sim" explícito a esse resumo.** Aprovado, passe para a **fase de entrega**: leia [entrega-linear.md](./entrega-linear.md) (neste diretório) inteiro e siga-o. Em resumo, ela:
+**Não gere documentação nem toque no Linear ou no Koda antes de um "sim" explícito a esse resumo.** Aprovado, passe para a **fase de entrega** escolhendo o destino:
+
+- **Koda via MCP** — quando o produto vai ser executado no Koda (recomendado se o workspace já usa Koda ou se o usuário pediu "backlog no Koda"). Leia [entrega-koda.md](./entrega-koda.md) (neste diretório) inteiro e siga-o.
+- **Linear via MCP** — fluxo histórico, mantido para times que já usam Linear. Leia [entrega-linear.md](./entrega-linear.md) (neste diretório) inteiro e siga-o.
+
+Se o usuário já indicou o destino na entrevista ou em `decisoes.md`, use-o sem perguntar de novo; se não houver sinal, pergunte com `ask_question` (`header` `Destino da entrega`, opções `Koda via MCP` · `Linear via MCP`) antes de gerar arquivos. Nos dois caminhos, a fase:
 
 1. gera a documentação local no mesmo diretório — `especificacao.md` (a partir de [template/especificacao.md](./template/especificacao.md)), ADRs das decisões de stack e um `README.md` índice;
-2. faz uma última rodada curta de configuração do Linear (time, projeto novo ou existente, granularidade, estimativas, labels, milestones), quebra a especificação em épicos e cards com [template/card-linear.md](./template/card-linear.md) e salva o rascunho em `backlog.md`;
-3. **só após um "sim" explícito ao rascunho**, cria pelo MCP do Linear o projeto, os documentos, os milestones, os épicos e os cards com dependências, registrando cada criação em `linear.md` para nunca duplicar ao retomar; depois verifica o que foi criado e informa links e caminhos absolutos.
+2. faz uma última rodada curta de configuração do destino (projeto novo ou existente, granularidade, estimativas, milestones e, no Linear, time/labels), quebra a especificação em épicos e cards com [template/card-linear.md](./template/card-linear.md) e salva o rascunho em `backlog.md`;
+3. **só após um "sim" explícito ao rascunho**, cria pelo MCP do destino o projeto, os documentos, os milestones, os épicos e os cards com dependências, registrando cada criação em `linear.md` ou `koda.md` para nunca duplicar ao retomar; depois verifica o que foi criado e informa links e caminhos absolutos.
 
 Não comece a implementar o produto nem a criar o repositório de código a menos que o usuário peça.

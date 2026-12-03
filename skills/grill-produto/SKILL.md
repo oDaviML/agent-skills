@@ -1,6 +1,6 @@
 ---
 name: grill-produto
-description: Uma entrevista implacável para transformar uma ideia de produto em uma definição completa, com documentação, projeto e cards no Linear.
+description: Uma entrevista implacável para transformar uma ideia de produto em uma definição completa, com documentação, projeto e cards no Linear ou no Koda.
 disable-model-invocation: true
 ---
 
