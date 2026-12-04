@@ -1,0 +1,76 @@
+{
+  "requiredExecutionStates": [
+    "planning",
+    "awaiting_plan_approval",
+    "implementing",
+    "awaiting_code_review",
+    "in_code_review",
+    "addressing_feedback",
+    "awaiting_review",
+    "blocked",
+    "done"
+  ],
+  "requiredRoles": ["executor", "reviewer"],
+  "requiredCommentKinds": [
+    "general",
+    "review_handoff",
+    "review",
+    "fix",
+    "approval",
+    "deviation",
+    "delivery"
+  ],
+  "requiredCommentTemplates": [
+    "Entrega para revisão",
+    "Revisão N",
+    "Correções da revisão N",
+    "Aprovado (revisão N)",
+    "Desvio do plano",
+    "Entrega"
+  ],
+  "scenarios": [
+    {
+      "id": "two-round-review-with-concurrent-reviewer",
+      "description": "Ciclo completo plano -> implementação -> revisão 1 (mudanças) -> correções -> revisão 2 (aprovado) -> entrega",
+      "maxHeartbeatGapMinutes": 10,
+      "forbiddenGenericSteps": ["trabalhando", "trabalhando...", "em andamento", "implementando"],
+      "expectedTrace": [
+        { "tool": "claim_issue", "role": "executor", "executionStatus": "planning", "elapsedMinutes": 0, "currentStep": "Mapeando contratos em @koda/shared" },
+        { "tool": "save_issue_artifact", "type": "plan", "approvalState": "awaiting_approval", "elapsedMinutes": 4 },
+        { "tool": "update_agent_progress", "role": "executor", "executionStatus": "awaiting_plan_approval", "elapsedMinutes": 4, "currentStep": "Aguardando aprovação do plano v1" },
+        { "tool": "list_issue_artifacts", "elapsedMinutes": 8 },
+        { "tool": "save_issue", "status": "in_progress", "elapsedMinutes": 10 },
+        { "tool": "update_agent_progress", "role": "executor", "executionStatus": "implementing", "elapsedMinutes": 10, "currentStep": "Criando schema e migration 0003" },
+        { "tool": "update_agent_progress", "role": "executor", "executionStatus": "in_code_review", "reviewRound": 1, "elapsedMinutes": 18, "currentStep": "Entrega da implementação para revisão 1" },
+        { "tool": "save_comment", "kind": "review_handoff", "headerPrefix": "## Entrega para revisão", "elapsedMinutes": 18 },
+        { "tool": "claim_issue", "role": "reviewer", "executionStatus": "in_code_review", "reviewRound": 1, "agentName": "Claude Opus (revisor)", "elapsedMinutes": 19, "currentStep": "Revisando diff e testes da rodada 1" },
+        { "tool": "save_comment", "kind": "review", "headerPrefix": "## Revisão 1", "agentName": "Claude Opus (revisor)", "elapsedMinutes": 23 },
+        { "tool": "release_issue", "role": "reviewer", "executionStatus": "done", "agentName": "Claude Opus (revisor)", "elapsedMinutes": 23 },
+        { "tool": "update_agent_progress", "role": "executor", "executionStatus": "addressing_feedback", "reviewRound": 1, "elapsedMinutes": 24, "currentStep": "Corrigindo conflito de claim por role" },
+        { "tool": "save_comment", "kind": "fix", "headerPrefix": "## Correções da revisão 1", "elapsedMinutes": 29 },
+        { "tool": "update_agent_progress", "role": "executor", "executionStatus": "in_code_review", "reviewRound": 2, "elapsedMinutes": 30, "currentStep": "Reenviado para revisão 2 após correções" },
+        { "tool": "claim_issue", "role": "reviewer", "executionStatus": "in_code_review", "reviewRound": 2, "agentName": "Claude Opus (revisor)", "elapsedMinutes": 31, "currentStep": "Verificando correções da rodada 2" },
+        { "tool": "save_comment", "kind": "approval", "headerPrefix": "## Aprovado (revisão 2)", "agentName": "Claude Opus (revisor)", "elapsedMinutes": 34 },
+        { "tool": "release_issue", "role": "reviewer", "executionStatus": "done", "agentName": "Claude Opus (revisor)", "elapsedMinutes": 34 },
+        { "tool": "save_issue_artifact", "type": "walkthrough", "elapsedMinutes": 35 },
+        { "tool": "save_issue", "status": "in_review", "elapsedMinutes": 35 },
+        { "tool": "save_comment", "kind": "delivery", "headerPrefix": "## Entrega", "elapsedMinutes": 35 },
+        { "tool": "release_issue", "role": "executor", "executionStatus": "done", "elapsedMinutes": 36 }
+      ]
+    },
+    {
+      "id": "plan-deviation-and-block",
+      "description": "Desvio documentado antes de seguir e bloqueio com comentário explicativo",
+      "maxHeartbeatGapMinutes": 10,
+      "forbiddenGenericSteps": ["trabalhando", "trabalhando...", "em andamento"],
+      "expectedTrace": [
+        { "tool": "claim_issue", "role": "executor", "executionStatus": "planning", "elapsedMinutes": 0, "currentStep": "Analisando requisitos do card" },
+        { "tool": "save_issue", "status": "in_progress", "elapsedMinutes": 3 },
+        { "tool": "update_agent_progress", "role": "executor", "executionStatus": "implementing", "elapsedMinutes": 3, "currentStep": "Implementando integração de webhook" },
+        { "tool": "save_comment", "kind": "deviation", "headerPrefix": "## Desvio do plano", "elapsedMinutes": 8 },
+        { "tool": "update_agent_progress", "role": "executor", "executionStatus": "blocked", "elapsedMinutes": 12, "currentStep": "Bloqueado aguardando variável TELEGRAM_BOT_TOKEN" },
+        { "tool": "save_comment", "kind": "general", "headerPrefix": "## Bloqueio", "elapsedMinutes": 12 }
+      ]
+    }
+  ]
+}
