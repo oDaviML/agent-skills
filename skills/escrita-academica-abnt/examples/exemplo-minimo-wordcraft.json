@@ -1,0 +1,77 @@
+{
+  "config": {
+    "paginacao": true,
+    "quebra_secao_primaria": false,
+    "ordenar_referencias": true
+  },
+  "capa": {
+    "instituicao": "UNIVERSIDADE FEDERAL DE MINAS GERAIS",
+    "curso": "ARQUITETURA E URBANISMO",
+    "autor": "NOME COMPLETO DO AUTOR",
+    "titulo": "TÍTULO PRINCIPAL DO TRABALHO",
+    "subtitulo": "SUBTÍTULO ANALÍTICO CONFORME O MODELO",
+    "cidade": "BELO HORIZONTE",
+    "ano": 2026
+  },
+  "introducao": {
+    "titulo": "INTRODUÇÃO",
+    "paragrafos": [
+      "Contextualização macro do problema socioespacial ou técnico, destacando que o fenômeno analisado não deve ser compreendido exclusivamente como resultado de fatores isolados, mas como consequência da interação entre condicionantes físicos, processos históricos de ocupação e capacidade de resposta institucional.",
+      "Apresentação do recorte empírico ou territorial estudado e do papel metodológico dos mapas, indicadores e tabelas elaborados neste trabalho para espacializar e mensurar as condições investigadas."
+    ]
+  },
+  "secoes": [
+    {
+      "nivel": 1,
+      "titulo": "1. FUNDAMENTAÇÃO TEÓRICA E CONTEXTUALIZAÇÃO",
+      "blocos": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Primeiramente, é importante compreender o arcabouço conceitual que orienta a análise desenvolvida neste trabalho. Pacheco e Faustino (2013) destacam que as desigualdades socioespaciais refletem relações históricas que condicionam a distribuição de riscos e infraestruturas."
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Indicadores Demográficos e Socioeconômicos do Recorte Analisado",
+          "cabecalho": ["Setor", "População", "Renda Média (R$)"],
+          "linhas": [
+            ["Porção Norte", "12.450", "1.420,00"],
+            ["Porção Central", "18.300", "1.850,00"]
+          ],
+          "fonte": "Elaborado pelo autor, com dados do Censo 2022"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A partir da Tabela 1, observa-se uma diferenciação expressiva entre os setores analisados, evidenciando que condições socioeconômicas distintas se distribuem de maneira desigual pelo território."
+        }
+      ]
+    },
+    {
+      "nivel": 2,
+      "titulo": "1.1 SÍNTESE QUALITATIVA E CITAÇÃO DIRETA",
+      "blocos": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Para além da dimensão quantitativa, torna-se necessário sistematizar as diretrizes institucionais aplicáveis ao problema estudado (Filgueira, 2021, p. 190)."
+        },
+        {
+          "tipo": "citacao_longa",
+          "texto": "Citação direta longa exemplificativa com mais de três linhas, formatada segundo a ABNT NBR 10520:2023 com recuo esquerdo de 4 cm, fonte Arial tamanho 10, espaçamento simples e sem aspas ao redor do trecho destacado do texto principal (Filgueira, 2021, p. 190)."
+        }
+      ]
+    },
+    {
+      "nivel": 1,
+      "titulo": "2. CONSIDERAÇÕES FINAIS",
+      "blocos": [
+        {
+          "tipo": "paragrafo",
+          "texto": "A análise desenvolvida demonstra que os processos investigados resultam da interação contínua entre condicionantes físicos e dinâmicas territoriais desiguais. Portanto, compreender o fenômeno em sua dimensão socioespacial permite subsidiar políticas públicas preventivas e estruturantes."
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    "PACHECO, Tânia; FAUSTINO, Cristiane. A iniludível e desumana prevalência do racismo ambiental nos conflitos do mapa. In: PORTO, Marcelo Firpo; PACHECO, Tânia; LEROY, Jean Pierre (org.). **Injustiça ambiental e saúde no Brasil**: o Mapa de Conflitos. Rio de Janeiro: Editora FIOCRUZ, 2013. p. 73-114.",
+    "FILGUEIRA, André Luiz de Souza. Racismo ambiental, cidadania e biopolítica: considerações gerais em torno de espacialidades racializadas. **Ateliê Geográfico**, Goiânia, v. 15, n. 2, p. 186-201, ago. 2021. Disponível em: https://revistas.ufg.br/atelie/article/download/69990/37336/328284. Acesso em: 6 out. 2026."
+  ]
+}

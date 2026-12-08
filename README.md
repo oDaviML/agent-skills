@@ -12,6 +12,7 @@ Repositório público de **Agent Skills** compatível com o ecossistema [skills.
 | **[`resumo-estudos`](./skills/resumo-estudos/)** | Gera e atualiza materiais de estudo em **LaTeX (pt-BR)** seguindo um padrão editorial e visual rigoroso: resumos completos para prova, listas de exercícios de treino com etiqueta de dificuldade (`\facil`, `\medio`, `\dificil`) e gabarito por seção, e resoluções detalhadas passo a passo com diagramas TikZ e conferência de cálculos via script Python. | `"resumo de estudos"`, `"resumo em latex"`, `"lista de treino"`, `"resolver questão passo a passo"` |
 | **[`grilling-produto`](./skills/grilling-produto/)** | Conduz uma entrevista estruturada em árvore (rodadas de até 4 perguntas de múltipla escolha com recomendações e sugestões proativas de funcionalidades 💡) até definir o produto nos mínimos detalhes (visão, personas, casos de uso, RF/RNF, modelo de dados, stack, telas). Ao final, gera a especificação local + ADRs e publica **projeto, documentos, milestones, épicos e cards com dependências no Koda ou Linear** via MCP. | `"grill produto"`, `"definir produto"`, `"montar prd"`, `"backlog no koda"`, `"backlog no linear"` |
 | **[`grill-produto`](./skills/grill-produto/)** | Atalho/alias direto de invocação manual (`/grill-produto`) que carrega e executa a skill `grilling-produto`. | `/grill-produto` |
+| **[`escrita-academica-abnt`](./skills/escrita-academica-abnt/)** | Escreve, estrutura e formata trabalhos acadêmicos, artigos e relatórios técnico-científicos em português no padrão híbrido combinado às normas ABNT vigentes (**NBR 14724:2024**, **NBR 6024**, **NBR 10520:2023** e **NBR 6023:2025**), gerando `.docx`/`.pdf` via **WordCraft** ou **Google Docs**. | `"trabalho abnt"`, `"formatar abnt"`, `"relatório técnico-científico"`, `"artigo acadêmico"` |
 
 ---
 
@@ -42,6 +43,9 @@ npx skills add oDaviML/agent-skills --skill resumo-estudos -g
 
 # Apenas o entrevistador de produto + Koda/Linear
 npx skills add oDaviML/agent-skills --skill grilling-produto --skill grill-produto -g
+
+# Apenas a skill de escrita e formatação acadêmica ABNT
+npx skills add oDaviML/agent-skills --skill escrita-academica-abnt -g
 ```
 
 ---
@@ -129,6 +133,10 @@ git clone https://github.com/oDaviML/agent-skills.git /tmp/agent-skills && \
 - **Poppler Utils (`pdftoppm`):** para renderizar páginas do PDF gerado ou extrair figuras de slides para inspeção visual.
 - **Python 3:** usado pelo agente para rodar scripts de verificação matemática/algorítmica antes de preencher tabelas e gabaritos no `.tex`.
 
+### Para `escrita-academica-abnt` (WordCraft / Google Docs)
+- **WordCraft (`.docx` e `.pdf`):** `wordcraft-cli` disponível no `PATH` (ou `WORDCRAFT_CLI`) e **Python 3.10+** para executar o script determinístico `scripts/gerar_documento_wordcraft.py`.
+- **Google Docs (alternativa):** plugin oficial **Google Docs (`gdocs`)** instalado e autenticado.
+
 ### Para `koda` e `grilling-produto` (Koda / Linear)
 - **Servidor MCP do Koda:** endpoint Streamable HTTP (`https://koda.davimartinslage.com.br/mcp`) autenticado via Bearer token criado em **Configurações → API Tokens & MCP**.
 - **Servidor MCP do Linear (opcional para entrega no Linear):**
@@ -169,10 +177,21 @@ agent-skills/
     │   └── template/
     │       ├── especificacao.md       # Template mestre de PRD/Especificação (17 seções)
     │       └── card-linear.md         # Templates de Épico e Tarefa (Dado/Quando/Então)
-    └── grill-produto/                 # Atalho para acionar grilling-produto
-        ├── SKILL.md
-        └── agents/
-            └── openai.yaml
+    ├── grill-produto/                 # Atalho para acionar grilling-produto
+    │   ├── SKILL.md
+    │   └── agents/
+    │       └── openai.yaml
+    └── escrita-academica-abnt/        # Escrita e diagramação acadêmica ABNT
+        ├── SKILL.md                   # Fluxo principal e modo híbrido ABNT
+        ├── README.md                  # Guia rápido da skill
+        ├── references/
+        │   ├── estilo-e-semantica.md
+        │   ├── formatacao-hibrida-abnt.md
+        │   └── integracao-wordcraft-gdocs.md
+        ├── scripts/
+        │   └── gerar_documento_wordcraft.py
+        └── examples/
+            └── exemplo-minimo-wordcraft.json
 ```
 
 ---
